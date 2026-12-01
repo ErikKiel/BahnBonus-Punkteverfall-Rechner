@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from datetime import datetime, timedelta
 
@@ -46,7 +47,12 @@ def main():
         current_bonus_points = int(sys.argv[1])
     else:
         current_bonus_points = int(
-            input("Bitte die aktuelle Anzahl der BahnBonus Punkte angeben: ")
+            # Remove periods and commas, if copied directly from bahn.de
+            re.sub(
+                r"[\.,]",
+                "",
+                input("Bitte die aktuelle Anzahl der BahnBonus Punkte angeben: "),
+            )
         )
 
     # a dictionary to store the total points per quarter
